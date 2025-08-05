@@ -1,0 +1,14 @@
+[package]
+name = "hidd"
+version = "0.1.0"
+edition = "2021"
+
+[dependencies]
+wry = "0.28"
+url = "2.4"
+open = "5.0"
+
+[target.'cfg(target_os = "macos")'.dependencies]
+cocoa = "0.24"
+objc = "0.2"
+block = "0.1"
