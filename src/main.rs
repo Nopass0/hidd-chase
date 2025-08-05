@@ -95,6 +95,15 @@ fn main() -> wry::Result<()> {
                         overflow: hidden !important;
                     }
 
+                    /* Скрываем лого на странице входа */
+                    div.flex.flex-col.items-center.mb-6.md\\:mb-8 > div:first-child {
+                        display: none !important;
+                        visibility: hidden !important;
+                        opacity: 0 !important;
+                        height: 0 !important;
+                        overflow: hidden !important;
+                    }
+
                     /* Более агрессивное скрытие */
                     div:has(> span:first-child:not(:empty)) {
                         filter: blur(0);
@@ -158,6 +167,12 @@ fn main() -> wry::Result<()> {
                             logo.style.display = 'none';
                         }
                     });
+
+                    // Скрываем лого на странице входа
+                    const loginLogo = document.querySelector('div.flex.flex-col.items-center.mb-6.md\\:mb-8 > div');
+                    if (loginLogo) {
+                        loginLogo.style.display = 'none';
+                    }
                 }
 
                 // Функция для переименования текста
